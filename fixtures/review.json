@@ -1,0 +1,602 @@
+[
+  {
+    "action": "open-evidence-shelf",
+    "data": {
+      "shelf": "reading-room",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 0,
+      "expires": 80,
+      "role": "editor",
+      "channels": [
+        "audience-help"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "viewer-member",
+      "expected_epoch": 0,
+      "expires": 80,
+      "role": "visitor",
+      "channels": [
+        "audience-help"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "viewer-late",
+      "expected_epoch": 0,
+      "expires": 12,
+      "role": "visitor",
+      "channels": [
+        "audience-help"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "stage-caption-guide-layouts",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-zh-open",
+          "record": {
+            "heading": "入口说明",
+            "quotation": "按遥控器的字幕键。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按遥控器的字幕键。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-zh-select",
+          "record": {
+            "heading": "语言选择说明",
+            "quotation": "用方向键选语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键选语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-zh-confirm",
+          "record": {
+            "heading": "确认方式说明",
+            "quotation": "按中间确认键保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按中间确认键保存。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-en-open",
+          "record": {
+            "heading": "Opening the caption menu",
+            "quotation": "Press the subtitle key on the remote.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "Press the subtitle key on the remote.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-en-select",
+          "record": {
+            "heading": "Choosing a language",
+            "quotation": "Use the arrow keys to pick a language.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "Use the arrow keys to pick a language.",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-en-confirm",
+          "record": {
+            "heading": "Confirming the language",
+            "quotation": "Press the centre key to save.",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "en",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "Press the centre key to save.",
+            "track": "evening-guide"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 6
+    }
+  },
+  {
+    "action": "publish-caption-guide-layouts",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "advance-evidence-clock",
+    "data": {
+      "shelf": "reading-room",
+      "expected": 10,
+      "clock": 12
+    },
+    "expect": {
+      "clock": 12
+    }
+  },
+  {
+    "action": "open-reach-session",
+    "data": {
+      "shelf": "reading-room",
+      "session": "show-1",
+      "actor": "lead-reader",
+      "venue": "dawn-studio",
+      "channel": "audience-help",
+      "rosters": [
+        {
+          "source": "booking-tonight",
+          "kind": "booking",
+          "entries": [
+            {
+              "screen": "seat-lcd7",
+              "control": "remote",
+              "firmware": 26,
+              "locale": "zh-cn",
+              "viewers": 100
+            },
+            {
+              "screen": "seat-lcd7",
+              "control": "remote",
+              "firmware": 26,
+              "locale": "en",
+              "viewers": 50,
+              "actor": "viewer-member"
+            },
+            {
+              "screen": "seat-lcd7",
+              "control": "remote",
+              "firmware": 26,
+              "locale": "zh-cn",
+              "viewers": 20,
+              "actor": "viewer-late"
+            }
+          ]
+        },
+        {
+          "source": "attendance-last-week",
+          "kind": "attendance",
+          "entries": [
+            {
+              "screen": "seat-lcd7",
+              "control": "remote",
+              "firmware": 26,
+              "locale": "zh-cn",
+              "viewers": 90
+            },
+            {
+              "screen": "seat-lcd7",
+              "control": "remote",
+              "firmware": 26,
+              "locale": "en",
+              "viewers": 40
+            }
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "replayed": false,
+      "roster": {
+        "policy": "booking-first",
+        "policy_note": "订座反映今晚换座后的观众构成，系统以订座为准；上周入座仅作对照。",
+        "selected": {
+          "source": "booking-tonight",
+          "kind": "booking",
+          "viewers": 170
+        },
+        "alternates": [
+          {
+            "source": "attendance-last-week",
+            "kind": "attendance",
+            "viewers": 130,
+            "relation": "underestimated",
+            "note": "系统以今晚订座场次构成为准；该来源（上周入座）观众130人，另一批观众记为低估（上周入座漏掉今晚包场观众）"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "run-reach-review",
+    "data": {
+      "shelf": "reading-room",
+      "session": "show-1",
+      "actor": "lead-reader"
+    },
+    "expect": {
+      "version": 1,
+      "computed": true,
+      "current": true,
+      "totals": {
+        "viewers": 170,
+        "readable": 150,
+        "unreachable": 20,
+        "coverage": 0.8824,
+        "fallback_readable": 0,
+        "screens": {
+          "listed": 2,
+          "readable": 2,
+          "coverage": 1.0
+        },
+        "unreachable_reasons": {
+          "profile_unavailable": 20
+        }
+      }
+    }
+  },
+  {
+    "action": "run-reach-review",
+    "data": {
+      "shelf": "reading-room",
+      "session": "show-1",
+      "actor": "lead-reader"
+    },
+    "expect": {
+      "version": 1,
+      "computed": false
+    }
+  },
+  {
+    "action": "stage-caption-guide-layouts",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "duplicate-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-zh-open-copy",
+          "record": {
+            "heading": "入口说明",
+            "quotation": "按遥控器的字幕键。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "open",
+            "instruction": "按遥控器的字幕键。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-zh-select-copy",
+          "record": {
+            "heading": "语言选择说明",
+            "quotation": "用方向键选语言。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "select",
+            "instruction": "用方向键选语言。",
+            "track": "evening-guide"
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "guide-zh-confirm-copy",
+          "record": {
+            "heading": "确认方式说明",
+            "quotation": "按中间确认键保存。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "按中间确认键保存。",
+            "track": "evening-guide"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3
+    }
+  },
+  {
+    "action": "publish-caption-guide-layouts",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "duplicate-edition",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2
+    }
+  },
+  {
+    "action": "run-reach-review",
+    "data": {
+      "shelf": "reading-room",
+      "session": "show-1",
+      "actor": "lead-reader"
+    },
+    "expect": {
+      "version": 2,
+      "computed": true,
+      "totals": {
+        "viewers": 170,
+        "readable": 150,
+        "unreachable": 20,
+        "coverage": 0.8824,
+        "fallback_readable": 0,
+        "screens": {
+          "listed": 2,
+          "readable": 2,
+          "coverage": 1.0
+        },
+        "unreachable_reasons": {
+          "profile_unavailable": 20
+        }
+      }
+    }
+  },
+  {
+    "action": "stage-caption-guide-layouts",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 2,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "correction-slip",
+          "record": {
+            "heading": "确认方式说明",
+            "quotation": "内部更正页把旧遥控器确认步骤改为屏幕侧键。",
+            "venue": "dawn-studio",
+            "screen": "seat-lcd7",
+            "control": "remote",
+            "stage": "changing-language",
+            "locale": "zh-cn",
+            "phase": [
+              20,
+              45
+            ],
+            "step": "confirm",
+            "instruction": "使用屏幕侧键确认语言。",
+            "track": "evening-guide"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "publish-caption-guide-layouts",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 2
+    },
+    "expect": {
+      "generation": 3
+    }
+  },
+  {
+    "action": "run-reach-review",
+    "data": {
+      "shelf": "reading-room",
+      "session": "show-1",
+      "actor": "lead-reader"
+    },
+    "expect": {
+      "version": 3,
+      "computed": true,
+      "totals": {
+        "viewers": 170,
+        "readable": 50,
+        "unreachable": 120,
+        "coverage": 0.2941,
+        "fallback_readable": 0,
+        "screens": {
+          "listed": 2,
+          "readable": 1,
+          "coverage": 0.5
+        },
+        "unreachable_reasons": {
+          "guide_conflict": 100,
+          "profile_unavailable": 20
+        }
+      }
+    }
+  },
+  {
+    "action": "show-reach-review",
+    "data": {
+      "shelf": "reading-room",
+      "session": "show-1",
+      "actor": "lead-reader",
+      "version": 1
+    },
+    "expect": {
+      "version": 1,
+      "current": false,
+      "totals": {
+        "viewers": 170,
+        "readable": 150,
+        "unreachable": 20,
+        "coverage": 0.8824,
+        "fallback_readable": 0,
+        "screens": {
+          "listed": 2,
+          "readable": 2,
+          "coverage": 1.0
+        },
+        "unreachable_reasons": {
+          "profile_unavailable": 20
+        }
+      }
+    }
+  },
+  {
+    "action": "show-reach-review",
+    "data": {
+      "shelf": "reading-room",
+      "session": "show-1",
+      "actor": "lead-reader"
+    },
+    "expect": {
+      "version": 3,
+      "current": true
+    }
+  }
+]

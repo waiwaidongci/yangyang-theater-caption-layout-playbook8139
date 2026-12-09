@@ -1,5 +1,5 @@
 """Wire each guide's actions through the same transactional operator interface."""
-from . import audiences, decisions, desk, index, releases
+from . import audiences, decisions, desk, index, releases, review
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     audiences.configure(db)
     index.configure(db)
     desk.configure(db)
+    review.configure(db)
 
 
 def stage(db, data):
@@ -37,6 +38,9 @@ ACTIONS = {
     "prepare-evidence-copy": desk.prepare,
     "issue-evidence-copy": desk.issue,
     "withdraw-evidence-copy": desk.withdraw,
+    "open-reach-session": review.create,
+    "run-reach-review": review.run,
+    "show-reach-review": review.show,
 }
 
 REPLAY_ACTIONS = set()

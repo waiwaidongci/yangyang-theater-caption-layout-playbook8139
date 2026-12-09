@@ -285,3 +285,80 @@ Content-Type: application/json
     "firmware": 26
   }
 }
+
+###
+
+# 7. Expected HTTP 200
+POST {{base}}/v1/actions/open-reach-session
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "session": "show-1",
+  "actor": "lead-reader",
+  "venue": "dawn-studio",
+  "channel": "audience-help",
+  "rosters": [
+    {
+      "source": "booking-tonight",
+      "kind": "booking",
+      "entries": [
+        {
+          "screen": "seat-lcd7",
+          "control": "remote",
+          "firmware": 26,
+          "locale": "zh-cn",
+          "viewers": 100
+        },
+        {
+          "screen": "seat-lcd7",
+          "control": "remote",
+          "firmware": 26,
+          "locale": "en",
+          "languages": [
+            "zh-cn"
+          ],
+          "viewers": 50
+        }
+      ]
+    },
+    {
+      "source": "attendance-last-week",
+      "kind": "attendance",
+      "entries": [
+        {
+          "screen": "seat-lcd7",
+          "control": "remote",
+          "firmware": 26,
+          "locale": "zh-cn",
+          "viewers": 130
+        }
+      ]
+    }
+  ]
+}
+
+###
+
+# 8. Expected HTTP 200
+POST {{base}}/v1/actions/run-reach-review
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "session": "show-1",
+  "actor": "lead-reader"
+}
+
+###
+
+# 9. Expected HTTP 200
+POST {{base}}/v1/actions/show-reach-review
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "session": "show-1",
+  "actor": "lead-reader",
+  "version": 1
+}
